@@ -26,7 +26,7 @@ export default {
   computed: {
     ...mapState('editor', {
       elements: state => state.editingPage.elements,
-      editingElement: state => state.editingElement,
+      editingElement: state => state.editingElement
     }),
     treeData () {
       // 按照 zIndex 逆序排序（z-index 高的在前）
@@ -62,7 +62,7 @@ export default {
     getElementPreviewProps (key) {
       const element = this.getElementByKey(key)
       if (!element) return {}
-      
+
       return {
         ...element.getProps({ previewPureText: true }),
         editorMode: 'edit',
@@ -83,7 +83,7 @@ export default {
       const element = this.getElementByKey(key)
       const elementName = (element ? element.name : '').replace('lbp-', '')
       // console.log('element', element)
-      console.log('elementName', elementName)
+
       // const elementUuid = element ? element.uuid : null
       const shouldRender = element && element.name !== 'lbp-background'
 
@@ -105,7 +105,7 @@ export default {
           ...element.getProps({ previewPureText: true }), // #6 #3,
         //   editorMode: 'edit',
           isEditingElement
-        },
+        }
         // nativeOn: {
         //   contextmenu: e => {
         //     this.bindContextMenu(e)
@@ -136,16 +136,16 @@ export default {
     onDragEnter (info) {
     },
     /**
-     * 
+     *
      * @param {*} info Ant Design Vue Tree 的 onDrop 事件参数
      * @returns void
-     * 
-     * 
+     *
+     *
      * - info.dragNode: 被拖拽的节点对象
      * - info.node: 目标节点对象
      * - info.dropPosition: 拖拽位置(-1最上方的位置)
-     * 
-     * 
+     *
+     *
      *               <- dropdropPosition: -1
      * --第一个节点--- <- dropToGap: false(即拖拽到节点上面；按照 tree 的话，是内部，即嵌套节点；目前不需要，所以处理成替换)
      *               <- dropdropPosition: 0
@@ -159,12 +159,12 @@ export default {
       // - info.dropToGap: 是否拖拽到节点间隙（true: 间隙, false: 节点内部）
       const { dragNode, node, dropPosition, dropToGap } = info
       const replaceNode = !dropToGap
-      
+
       if (!dragNode || !node) return
 
       // 排序的原因，是为了保持和展示的 treeNode 排序一致，否则会导致 dragIndex、targetIndex、dropPosition 取值有问题
       const sortedElements = sortElementsByZIndex([...this.elements])
-      
+
       const dragKey = dragNode.eventKey
       const targetKey = node.eventKey
 
@@ -190,7 +190,7 @@ export default {
           element.commonStyle.zindex = length - index
         })
       }
-      
+
       // 使用 elementManager 的 reOrder 类型来更新元素顺序
       this.elementManager({
         type: 'reOrder',
@@ -198,7 +198,7 @@ export default {
       })
       // 如果拖拽的元素是当前选中的元素，保持选中状态
       if (this.editingElement && this.editingElement.uuid === dragKey) {
-        this.setEditingElement(draggedElement)
+        this.setEditingElement(dragElement)
       }
     }
   },
@@ -213,12 +213,11 @@ export default {
         multiple={false}
         treeData={this.treeData}
         scopedSlots={{
-          title: ({ key }) => this.renderTreeNodeTitle(h, key),
+          title: ({ key }) => this.renderTreeNodeTitle(h, key)
         }}
         onSelect={(selectedKeys, info) => {
           const key = selectedKeys[0]
           const element = this.getElementByKey(key)
-          debugger
           if (element) {
             this.setEditingElement(element)
           }
@@ -229,4 +228,3 @@ export default {
     )
   }
 }
-
