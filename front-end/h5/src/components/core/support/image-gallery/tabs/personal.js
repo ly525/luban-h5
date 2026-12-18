@@ -84,7 +84,7 @@ export default {
   },
   mounted () {
     axios.get('/upload/files/count').then(res => {
-      this.total = res.data.count
+      this.total = res.data
     })
     this.searchFiles()
     // demo code
