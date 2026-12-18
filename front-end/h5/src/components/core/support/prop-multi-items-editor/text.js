@@ -7,7 +7,7 @@ export default {
           <div>
             <a-input value={item.value} onChange={e => { item.value = e.target.value }} style={{ width: '70%' }}></a-input>
             <a-icon type="plus-circle" onClick={this.add} class="ml-2" />
-            <a-icon type="minus-circle" onClick={(item, index) => this.minus(item, index)} class="ml-1"></a-icon>
+            <a-icon type="minus-circle" onClick={() => this.minus(item, index)} class="ml-1"></a-icon>
           </div>
         ))
       }
