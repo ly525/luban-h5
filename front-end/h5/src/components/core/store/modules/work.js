@@ -118,12 +118,18 @@ export const mutations = {
     state.work.cover_image_url = cover.url
   },
   setWork (state, work) {
+    const editingPageUuid = state.editingPage && state.editingPage.uuid
+    const editingElementUuid = state.editingElement && state.editingElement.uuid
     window.__work = work
     work.pages = work.pages.map(page => {
       page.elements = page.elements.map(element => new Element(element))
       return new Page(page)
     })
     state.work = new Work(work)
+    state.editingPage = state.work.pages.find(page => page.uuid === editingPageUuid) || state.work.pages[0]
+    state.editingElement = editingElementUuid
+      ? state.editingPage.elements.find(element => element.uuid === editingElementUuid) || null
+      : null
   },
   previewWork (state, { type, value }) {},
   deployWork (state, { type, value }) {},
