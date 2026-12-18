@@ -62,7 +62,7 @@ export default {
         ...pluginInfo,
         // src: `https://cdn.jsdelivr.net/npm/${pluginInfo}/dist/${pluginInfo.name}.umd.js`
         // src: `https://unpkg.com/${pluginInfo}/dist/${pluginName}.umd.js`
-        src: `https://cdn.jsdelivr.net/npm/${pluginInfo.package}@${pluginInfo.version}/dist/${pluginInfo.name}.umd.js`
+        src: `https://unpkg.com/${pluginInfo.package}@${pluginInfo.version}/dist/${pluginInfo.name}.umd.js`
       }))
 
       const queue = new createjs.LoadQueue()
