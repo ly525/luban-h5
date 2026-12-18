@@ -39,7 +39,7 @@ export default {
     calcVHLine (point) {
       const isPointMove = Boolean(point)
       const uuid = this.editingElement.uuid
-      const referElements = this.elements.filter(e => e.uuid !== uuid)
+      const referElements = this.elements.filter(e => e.uuid !== uuid && e.name !== 'lbp-background')
       let referElementsXCoords = []
       let referElementsYCoords = []
       let hasT = /t/.test(point)
