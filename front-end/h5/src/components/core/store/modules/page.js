@@ -26,6 +26,7 @@ export const actions = {
 export const mutations = {
   setEditingPage (state, pageIndex = 0) {
     state.editingPage = state.work.pages[pageIndex]
+    state.editingElement = null
   },
   pageManager (state, { type, value }) {
     switch (type) {
