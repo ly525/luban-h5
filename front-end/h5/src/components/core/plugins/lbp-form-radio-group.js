@@ -49,6 +49,14 @@ export default {
       label: '选项列表',
       defaultValue: () => getDefaultItems()
     }),
+    direction: PropTypes.select({
+      label: '排列方向',
+      defaultValue: 'vertical',
+      options: [
+        { label: '纵向', value: 'vertical' },
+        { label: '横向', value: 'horizontal' }
+      ]
+    }),
     type: {
       type: String,
       default: 'radio',
@@ -120,7 +128,7 @@ export default {
   },
   render () {
     return (
-      <div>
+      <div class={['lbp-rc-group', `lbp-rc-group-${this.direction}`]}>
         <h3>{this.aliasName}</h3>
         <input type="text" hidden value={this.value_} data-type="lbp-form-input" data-uuid={this.uuid} />
         {

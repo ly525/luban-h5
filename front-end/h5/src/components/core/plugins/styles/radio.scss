@@ -94,3 +94,25 @@ $checkbox-check-height: math.div($checkbox-size, 4) * 5;
 		font-size: 32px;
 	}
 }
+
+.lbp-rc-group-horizontal {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+
+	> h3,
+	> input {
+		flex: 0 0 100%;
+	}
+
+	.lbp-rc-wrapper {
+		width: auto;
+		clear: none;
+		margin-right: 12px;
+		margin-bottom: 8px;
+	}
+
+	.tag {
+		float: none;
+	}
+}
