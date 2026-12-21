@@ -124,9 +124,22 @@ export default {
     /**
      * #!zh: 在元素移动过程中，计算和生成辅助线
      */
+    getBoundedPosition (pos) {
+      const canvasWidth = Number(this.work.width) || 0
+      const canvasHeight = Number(this.work.height) || 0
+      const elementWidth = Number(pos.width) || Number(this.editingElement.commonStyle.width) || 0
+      const elementHeight = Number(pos.height) || Number(this.editingElement.commonStyle.height) || 0
+      const maxLeft = Math.max(canvasWidth - elementWidth, 0)
+      const maxTop = Math.max(canvasHeight - elementHeight, 0)
+      return {
+        ...pos,
+        left: Math.min(Math.max(Number(pos.left) || 0, 0), maxLeft),
+        top: Math.min(Math.max(Number(pos.top) || 0, 0), maxTop)
+      }
+    },
     handleElementMove (pos) {
-      this.setElementPosition(pos)
-       this.calcVHLine()
+      this.setElementPosition(this.getBoundedPosition(pos))
+      this.calcVHLine()
     },
     handlePointMove (pos, point) {
       this.setElementPosition(pos)
