@@ -236,6 +236,12 @@ export default {
                     if (pluginName === 'lbp-text') {
                       element.pluginProps.text = value
                     }
+                  },
+                  'image-loaded': ({ width, height }) => {
+                    if (!width || !height) return
+                    this.setElementShape({
+                      height: Math.round(element.commonStyle.width * height / width)
+                    })
                   }
                 }
               }

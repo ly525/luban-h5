@@ -28,5 +28,19 @@ export default {
   },
   data: () => ({
     placeholderImg
-  })
+  }),
+  watch: {
+    imgSrc (src) {
+      if (!src) return
+      const image = new Image()
+      image.onload = () => {
+        if (!image.naturalWidth || !image.naturalHeight) return
+        this.$emit('image-loaded', {
+          width: image.naturalWidth,
+          height: image.naturalHeight
+        })
+      }
+      image.src = src
+    }
+  }
 }
