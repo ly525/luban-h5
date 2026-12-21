@@ -126,28 +126,26 @@ export default {
           return <StaticDataForm ref="form" dataSource={this.activeDataSource} type={this.activeDataSource.type} />
       }
     },
-    manageDataSource (actionType, ds) {
-      // TODO add/edit dataSource 需要补充 loading，即创建、编辑需要调用接口，需要等待
-      this.toggleAddDialog()
-      switch (actionType) {
-        case 'edit':
-          this.activeDataSource = { ...ds }
-          this.dataSourceManager({
-            type: actionType,
-            value: { ...ds }
-          })
-          break
-        case 'delete':
-        case 'add':
-          this.dataSourceManager({
-            type: actionType,
-            value: { ...ds }
-          })
-          break
+    async manageDataSource (actionType, ds) {
+      const isFormAction = actionType === 'add' || actionType === 'edit'
+      if (isFormAction) this.dialog.confirmLoading = true
+      try {
+        if (actionType === 'edit') this.activeDataSource = { ...ds }
+        await this.dataSourceManager({
+          type: actionType,
+          value: { ...ds }
+        })
+        if (isFormAction) {
+          this.dialog.visible = false
+          this.activeDataSource = {}
+        }
+      } finally {
+        if (isFormAction) this.dialog.confirmLoading = false
       }
     },
     editDataSource (ds) {
-
+      this.activeDataSource = { ...ds }
+      this.dialog.visible = true
     },
     renderDataSourceList () {
       return <a-list dataSource={this.work.datasources} scopedSlots={{
@@ -163,7 +161,7 @@ export default {
                 <a-icon type="delete"></a-icon>
               </delete-with-confirm>
               {/* <a-icon type="delete" slot="actions" onClick={() => this.manageDataSource('delete', ds)} /> */}
-              <a-icon type="setting" slot="actions" onClick={() => this.manageDataSource('edit', ds)} />
+              <a-icon type="setting" slot="actions" onClick={() => this.editDataSource(ds)} />
               <a-tooltip slot="actions" placement="bottom">
                 <template slot="title">
                   最后更新时间：
@@ -227,10 +225,8 @@ export default {
           visible={this.dialog.visible}
           onOk={() => {
             this.$refs.form.checkForm().then(dataSourceForm => {
-              debugger
               const actionType = dataSourceForm.id ? 'edit' : 'add'
               this.manageDataSource(actionType, dataSourceForm)
-              this.activeDataSource = {}
             })
           }}
           onCancel={() => {
