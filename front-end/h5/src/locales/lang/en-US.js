@@ -43,6 +43,8 @@ export default {
       action: {
         add: 'Add Page',
         copy: 'Copy Page',
+        moveUp: 'Move Page Up',
+        moveDown: 'Move Page Down',
         delete: 'Delete Page'
       }
     },

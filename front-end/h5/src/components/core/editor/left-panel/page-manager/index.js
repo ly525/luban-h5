@@ -23,8 +23,14 @@ export default {
       'saveWork',
       'setEditingPage'
     ]),
-    onSelectMenuItem (menuKey) {
-      this.pageManager({ type: menuKey })
+    onSelectMenuItem (menuKey, pageIndex) {
+      if (menuKey === 'moveUp') {
+        this.pageManager({ type: 'move', value: { from: pageIndex, to: pageIndex - 1 } })
+      } else if (menuKey === 'moveDown') {
+        this.pageManager({ type: 'move', value: { from: pageIndex, to: pageIndex + 1 } })
+      } else {
+        this.pageManager({ type: menuKey })
+      }
     },
     onEditTitle ({ pageIndex, newTitle }) {
       this.pageManager({ type: 'editTitle', value: { pageIndex, newTitle } })
@@ -61,7 +67,11 @@ export default {
                     onEditTitle={this.onEditTitle}
                   />
                 }
-                <PageTitleMenu onSelectMenuItem={this.onSelectMenuItem} />
+                <PageTitleMenu
+                  pageIndex={index}
+                  pageCount={this.pages.length}
+                  onSelectMenuItem={menuKey => this.onSelectMenuItem(menuKey, index)}
+                />
               </span>
             </span>
           ))
