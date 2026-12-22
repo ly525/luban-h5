@@ -41,6 +41,17 @@ export const mutations = {
       case 'copy':
         state.work.pages.push(state.editingPage.clone())
         break
+      case 'move':
+        {
+          const { from, to } = value
+          const pages = state.work.pages
+          if (from === to || from < 0 || to < 0 || from >= pages.length || to >= pages.length) return
+          const nextPages = pages.slice()
+          const [movedPage] = nextPages.splice(from, 1)
+          nextPages.splice(to, 0, movedPage)
+          state.work.pages = nextPages
+        }
+        break
       case 'delete':
         if (state.work.pages.length === 1) {
           // #!zh: 作品中至少需要保留一个页面

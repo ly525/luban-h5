@@ -53,6 +53,8 @@ export default {
       action: {
         add: '新增页面',
         copy: '复制页面',
+        moveUp: '上移页面',
+        moveDown: '下移页面',
         delete: '删除页面'
       }
     },
