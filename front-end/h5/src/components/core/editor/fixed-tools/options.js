@@ -24,7 +24,8 @@ const fixedTools = [
     i18nTooltip: 'editor.fixedTool.copyCurrentPage',
     icon: 'copy',
     action: function () { this.pageManager({ type: 'copy' }) },
-    hotkey: 'ctrl&c,⌘&c'
+    hotkey: 'ctrl&c,⌘&c',
+    skipWhenTextSelected: true
   },
   {
     i18nTooltip: 'editor.fixedTool.copyCurrentElement',
