@@ -56,6 +56,7 @@ export default {
   mounted () {
     fixedTools.map(tool => {
       tool.hotkey && hotkeys(tool.hotkey, { splitKey: '&' }, (event, handler) => {
+        if (tool.skipWhenTextSelected && window.getSelection && window.getSelection().toString()) return
         event.preventDefault()
         event.stopPropagation()
         tool.action && tool.action.call(this)
