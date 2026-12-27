@@ -1,7 +1,7 @@
 {
   "name": "luban-h5",
   "version": "1.17.0",
-  "description": "en: A mobile page builder/editor,  similar with amolink. zh: 类似易企秀的H5制作、建站工具.",
+  "description": "en: A mobile page builder/editor,  similar with amolink. zh: \u7c7b\u4f3c\u6613\u4f01\u79c0\u7684H5\u5236\u4f5c\u3001\u5efa\u7ad9\u5de5\u5177.",
   "dependencies": {
     "flightplan": "^0.6.20",
     "standard-version": "^8.0.1"
@@ -19,7 +19,7 @@
     "deploy": "npx wrangler d1 migrations apply DB --remote && npx wrangler deploy",
     "cf:install": "npm --prefix cloudflare install && npm --prefix front-end/h5 install --ignore-scripts --legacy-peer-deps",
     "cf:build": "npm run cf:install && node cloudflare/scripts/build-assets.mjs",
-    "cf:deploy": "npm run cf:build && npx wrangler d1 migrations apply DB --remote && npx wrangler deploy",
+    "cf:deploy": "npm run cf:build && node cloudflare/scripts/deploy.mjs",
     "cf:dev": "npm --prefix cloudflare run dev"
   },
   "repository": {
