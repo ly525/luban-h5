@@ -1,0 +1,40 @@
+{
+  "$schema": "./cloudflare/node_modules/wrangler/config-schema.json",
+  "name": "luban-h5",
+  "main": "./cloudflare/src/index.ts",
+  "compatibility_date": "2026-12-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./cloudflare/public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "luban-h5",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "./cloudflare/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "luban-h5-uploads"
+    }
+  ],
+  "vars": {
+    "PUBLIC_APP_NAME": "luban-h5"
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["**/*.ejs"],
+      "fallthrough": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

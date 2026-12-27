@@ -1,0 +1,5 @@
+node_modules/
+public/
+.wrangler/
+seed.sql
+package-lock.json
