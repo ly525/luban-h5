@@ -46,8 +46,25 @@ npm run deploy
 Prerequisites:
 
 - Node.js 22.19+ (Wrangler requirement)
-- A Cloudflare API token with Workers Scripts, D1 and R2 edit permissions
+- A Cloudflare API token with:
+  - Account -> Workers Scripts -> Edit
+  - Account -> D1 -> Edit
+  - Account -> R2 -> Edit
+  - Account -> Account Settings -> Read
 - `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exported in the shell
+  (see `cloudflare/.env.example`)
+
+One command (create D1/R2 if needed, migrate, optional seed, deploy):
+
+```bash
+npm run cf:deploy
+```
+
+With existing Strapi data:
+
+```bash
+SQLITE_PATH=/absolute/path/to/back-end/h5-api/.tmp/data.db UPLOADS_DIR=/absolute/path/to/back-end/h5-api/public/uploads SEED=1 npm run cf:deploy
+```
 
 ```bash
 npm install
