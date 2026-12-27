@@ -1,0 +1,25 @@
+{
+  "name": "luban-h5-cloudflare",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "assets:build": "node scripts/build-assets.mjs",
+    "seed:generate": "node scripts/generate-seed.mjs",
+    "seed:local": "wrangler d1 execute DB --local --file=./seed.sql",
+    "seed:remote": "wrangler d1 execute DB --remote --file=./seed.sql",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.9.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.177.0"
+  }
+}

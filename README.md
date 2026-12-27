@@ -56,6 +56,14 @@ Mobile Page Builder&Generator with Drag&Drop
 | [SpringBoot2-JPA](https://github.com/luban-h5/spring-boot-api-for-editor)                      | [普通按钮](https://github.com/luban-h5-components/lbc-button) | [文本对齐](https://github.com/luban-h5/lbs-text-align) | [自定义组件开发教程](https://github.com/luban-h5/vue-cli-plugin-lbhc/wiki) |                                                            |
 | [SpringBoot2-Mybatis-plus](https://github.com/luban-h5/springboot2-mybatis-plus-api-for-luban) |                                          |                                                    | 视频教程(WIP)                                                         |                                                            |
 
+## Cloudflare 一键部署（实验）
+
+Cloudflare 版本使用 Hono + D1 + R2，不再依赖 Strapi，详细说明见 [`cloudflare/README.md`](./cloudflare/README.md)。
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ly525/luban-h5/tree/feat/cloudflare-backend)
+
+> 需要 Cloudflare Workers Paid 计划中的 D1/R2 免费额度或按量付费；API 默认公开，生产环境建议配合 Cloudflare Access。
+
 ## 快速体验
 >
 > 以下方式，任选其中一种即可

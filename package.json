@@ -6,13 +6,21 @@
     "flightplan": "^0.6.20",
     "standard-version": "^8.0.1"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
   "scripts": {
     "release-f": "standard-version -f",
     "release-major": "standard-version -r major",
     "release-minor": "standard-version -r minor",
     "release-patch": "standard-version -r patch",
-    "deploy:ecs": "fly production"
+    "deploy:ecs": "fly production",
+    "build": "npm run cf:build",
+    "deploy": "npx wrangler d1 migrations apply DB --remote && npx wrangler deploy",
+    "cf:install": "npm --prefix cloudflare install && npm --prefix front-end/h5 install --ignore-scripts --legacy-peer-deps",
+    "cf:build": "npm run cf:install && node cloudflare/scripts/build-assets.mjs",
+    "cf:deploy": "npm run cf:build && npx wrangler d1 migrations apply DB --remote && npx wrangler deploy",
+    "cf:dev": "npm --prefix cloudflare run dev"
   },
   "repository": {
     "type": "git",
