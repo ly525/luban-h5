@@ -301,16 +301,28 @@ app.post('/upload', async (c) => {
     const extension = (file.name.match(/\.[^.]+$/) || [''])[0]
     const hash = `${Date.now()}_${crypto.randomUUID().replace(/-/g, '').slice(0, 10)}`
     const key = `${hash}${extension}`
-    await c.env.BUCKET.put(key, await file.arrayBuffer(), {
-      httpMetadata: { contentType: file.type || 'application/octet-stream' }
-    })
+    const buffer = await file.arrayBuffer()
+    let storageProvider = 'r2'
+    let data: string | null = null
+
+    if (c.env.BUCKET) {
+      await c.env.BUCKET.put(key, buffer, {
+        httpMetadata: { contentType: file.type || 'application/octet-stream' }
+      })
+    } else {
+      if (file.size > 1.5 * 1024 * 1024) {
+        return c.json({ error: 'R2 is not enabled; files larger than 1.5MB are not supported' }, 413)
+      }
+      storageProvider = 'd1'
+      data = bytesToBase64(new Uint8Array(buffer))
+    }
 
     const timestamp = nowIso()
     const result = await c.env.DB.prepare(`
       INSERT INTO files (
         name, alternativeText, caption, width, height, formats, hash, ext, mime, size,
-        url, previewUrl, provider, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        url, previewUrl, provider, data, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       file.name,
       null,
@@ -324,7 +336,8 @@ app.post('/upload', async (c) => {
       Math.round((file.size / 1024) * 100) / 100,
       `/uploads/${key}`,
       null,
-      'r2',
+      storageProvider,
+      data,
       timestamp,
       timestamp
     ).run()
@@ -340,13 +353,28 @@ app.post('/upload', async (c) => {
 
 app.get('/uploads/:key', async (c) => {
   const key = c.req.param('key')
-  const object = await c.env.BUCKET.get(key)
-  if (!object) return c.env.ASSETS.fetch(c.req.raw as any) as any
-
-  const headers = new Headers()
-  headers.set('Content-Type', object.httpMetadata?.contentType || 'application/octet-stream')
-  headers.set('Cache-Control', 'public, max-age=31536000, immutable')
-  return new Response(object.body as any, { headers }) as any
+  if (c.env.BUCKET) {
+    const object = await c.env.BUCKET.get(key)
+    if (object) {
+      const headers = new Headers()
+      headers.set('Content-Type', object.httpMetadata?.contentType || 'application/octet-stream')
+      headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+      return new Response(object.body as any, { headers }) as any
+    }
+  } else {
+    const row = await c.env.DB.prepare('SELECT mime, data FROM files WHERE url = ?')
+      .bind(`/uploads/${key}`)
+      .first<{ mime: string, data: string | null }>()
+    if (row && row.data) {
+      return new Response(base64ToBytes(row.data) as any, {
+        headers: {
+          'Content-Type': row.mime || 'application/octet-stream',
+          'Cache-Control': 'public, max-age=31536000, immutable'
+        }
+      }) as any
+    }
+  }
+  return c.env.ASSETS.fetch(c.req.raw as any) as any
 })
 
 app.get('/datasources', async (c) => {
@@ -472,6 +500,23 @@ app.delete('/scripts/:id', async (c) => {
 })
 
 app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw as any) as any)
+
+
+function bytesToBase64 (bytes: Uint8Array): string {
+  let binary = ''
+  const chunkSize = 0x8000
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize))
+  }
+  return btoa(binary)
+}
+
+function base64ToBytes (value: string): Uint8Array {
+  const binary = atob(value)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return bytes
+}
 
 async function insertWork (db: D1Database, payload: ReturnType<typeof defaultWorkPayload>) {
   const result = await db.prepare(`

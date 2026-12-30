@@ -12,6 +12,19 @@
 
 <img src="https://s2.ax1x.com/2019/10/11/u7WzUx.gif" style="margin: 10px;" width="60%" />
 
+## Cloudflare one-click deploy (experimental)
+
+The Cloudflare version uses Hono + D1 + R2 (optional) and no longer depends on Strapi. See [`cloudflare/README.md`](./cloudflare/README.md) for details.
+
+| Default (no R2) | With R2 (enable R2 first) |
+| --- | --- |
+| [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ly525/luban-h5/tree/cloudflare-backend) | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ly525/luban-h5/tree/cloudflare-backend-r2) |
+
+- **Default**: D1 only. Uploads use D1 Base64 fallback (max 1.5 MB per file), so R2 is not required.
+- **With R2**: provisions D1 + R2. Enable R2 in the Cloudflare dashboard first.
+- Both buttons provision D1 and run migrations. Free allowances are limited; check Cloudflare pricing.
+- The API is public by default; use Cloudflare Access for a private deployment.
+
 ### let's go through it real quick.
 > in short
 

@@ -2,7 +2,7 @@ import type { D1Database, R2Bucket, Fetcher } from '@cloudflare/workers-types'
 
 export interface Env {
   DB: D1Database
-  BUCKET: R2Bucket
+  BUCKET?: R2Bucket
   ASSETS: Fetcher
   PUBLIC_APP_NAME?: string
 }
@@ -38,6 +38,7 @@ export interface FileRow {
   url: string
   previewUrl: string | null
   provider: string
+  data?: string | null
   created_at: string | null
   updated_at: string | null
 }
@@ -127,6 +128,7 @@ export function toFile (row: FileRow) {
     url: row.url,
     previewUrl: row.previewUrl,
     provider: row.provider,
+    data: row.data || undefined,
     created_at: row.created_at,
     updated_at: row.updated_at
   }
