@@ -58,11 +58,16 @@ Mobile Page Builder&Generator with Drag&Drop
 
 ## Cloudflare 一键部署（实验）
 
-Cloudflare 版本使用 Hono + D1 + R2，不再依赖 Strapi，详细说明见 [`cloudflare/README.md`](./cloudflare/README.md)。
+Cloudflare 版本使用 Hono + D1 + R2（可选），不再依赖 Strapi，详细说明见 [`cloudflare/README.md`](./cloudflare/README.md)。
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ly525/luban-h5/tree/feat/cloudflare-backend)
+| 默认版（无需 R2） | 带 R2 版（需先开通 R2） |
+| --- | --- |
+| [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ly525/luban-h5/tree/cloudflare-backend) | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ly525/luban-h5/tree/cloudflare-backend-r2) |
 
-> 需要 Cloudflare Workers Paid 计划中的 D1/R2 免费额度或按量付费；API 默认公开，生产环境建议配合 Cloudflare Access。
+- **默认版**：只创建 D1，图片在未开通 R2 时使用 D1 Base64 兜底（单文件 ≤ 1.5MB），适合直接一键体验。
+- **带 R2 版**：自动创建 D1 + R2，图片存入 R2；需要先在 Cloudflare 控制台开通 R2。
+- 两个版本都会自动创建 D1 并执行迁移；D1/R2 免费额度有限，超出可能产生费用，以 Cloudflare 官网为准。
+- API 默认公开，生产环境建议配合 Cloudflare Access。
 
 ## 快速体验
 >

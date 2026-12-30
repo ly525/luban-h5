@@ -5,13 +5,14 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '../..')
-const configPath = path.join(repoRoot, 'wrangler.jsonc')
+const configPath = path.join(repoRoot, process.env.WRANGLER_CONFIG || 'wrangler.jsonc')
 const token = process.env.CLOUDFLARE_API_TOKEN
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID
 const databaseName = process.env.D1_DATABASE_NAME || 'luban-h5'
 const bucketName = process.env.R2_BUCKET_NAME || 'luban-h5-uploads'
 const seed = process.env.SEED === '1'
 const uploadsDir = process.env.UPLOADS_DIR
+const skipR2 = process.env.SKIP_R2 === '1'
 
 if (!token || !accountId) {
   console.error('CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are required')
@@ -56,6 +57,7 @@ async function ensureD1 () {
 }
 
 async function ensureR2 () {
+  if (skipR2) return
   const result = await api('GET', `/accounts/${accountId}/r2/buckets`)
   const buckets = (result && result.buckets) || []
   if (buckets.some(bucket => bucket.name === bucketName)) return
@@ -94,8 +96,12 @@ function uploadExistingFiles () {
 
 const databaseId = await ensureD1()
 console.log(`[cf] D1 ${databaseName}: ${databaseId}`)
-await ensureR2()
-console.log(`[cf] R2 ${bucketName}: ready`)
+if (skipR2) {
+  console.log('[cf] R2 skipped; uploads will use D1 fallback')
+} else {
+  await ensureR2()
+  console.log(`[cf] R2 ${bucketName}: ready`)
+}
 updateConfig(databaseId)
 
 run('npx', ['wrangler', 'd1', 'migrations', 'apply', 'DB', '--remote', '--config', configPath])
@@ -108,6 +114,6 @@ if (seed) {
   run('npx', ['wrangler', 'd1', 'execute', 'DB', '--remote', '--file=./cloudflare/seed.sql', '--config', configPath])
 }
 
-uploadExistingFiles()
+if (!skipR2) uploadExistingFiles()
 run('npx', ['wrangler', 'deploy', '--config', configPath])
 console.log('[cf] deploy finished')
