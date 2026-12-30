@@ -18,6 +18,12 @@
       "migrations_dir": "./cloudflare/migrations"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "luban-h5-uploads"
+    }
+  ],
   "vars": {
     "PUBLIC_APP_NAME": "luban-h5"
   },
