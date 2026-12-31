@@ -41,6 +41,8 @@ export const mutations = {
       case 'copy':
         state.work.pages.push(state.editingPage.clone())
         break
+      // feat #84: 通过新数组替换 pages，确保 Vue 能追踪顺序变化；
+      // 原地移动或越界时直接忽略。
       case 'move':
         {
           const { from, to } = value

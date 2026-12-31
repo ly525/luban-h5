@@ -122,7 +122,8 @@ export default {
       }
     },
     /**
-     * #!zh: 在元素移动过程中，计算和生成辅助线
+     * fix #187: 将元素坐标限制在画布范围内，避免拖出画布后丢失或难以操作。
+     * 宽高优先使用拖动中的实时尺寸，否则回退到元素当前样式尺寸。
      */
     getBoundedPosition (pos) {
       const canvasWidth = Number(this.work.width) || 0
@@ -137,7 +138,11 @@ export default {
         top: Math.min(Math.max(Number(pos.top) || 0, 0), maxTop)
       }
     },
+    /**
+     * #!zh: 在元素移动过程中，计算和生成辅助线
+     */
     handleElementMove (pos) {
+      // fix #187: 移动过程中实时约束位置，避免元素被拖出画布。
       this.setElementPosition(this.getBoundedPosition(pos))
       this.calcVHLine()
     },
@@ -250,6 +255,8 @@ export default {
                       element.pluginProps.text = value
                     }
                   },
+                  // fix #162 #164: 图片加载完成后按原始宽高比重算高度，
+                  // 避免更换图片地址后沿用旧高度导致图片变形。
                   'image-loaded': ({ width, height }) => {
                     if (!width || !height) return
                     this.setElementShape({

@@ -56,6 +56,8 @@ export default {
   mounted () {
     fixedTools.map(tool => {
       tool.hotkey && hotkeys(tool.hotkey, { splitKey: '&' }, (event, handler) => {
+        // fix #283: 选中文本时保留浏览器原生 Ctrl/Cmd+C 复制，
+        // 不要触发“复制当前页面”的页面级快捷键。
         if (tool.skipWhenTextSelected && window.getSelection && window.getSelection().toString()) return
         event.preventDefault()
         event.stopPropagation()

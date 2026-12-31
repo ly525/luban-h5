@@ -305,6 +305,8 @@ app.post('/upload', async (c) => {
     let storageProvider = 'r2'
     let data: string | null = null
 
+    // 无 R2 时退回 D1：图片转 Base64 存入 files.data。
+    // 限制 1.5MB，避免接近 D1 单行约 2MB 的上限。
     if (c.env.BUCKET) {
       await c.env.BUCKET.put(key, buffer, {
         httpMetadata: { contentType: file.type || 'application/octet-stream' }
@@ -353,6 +355,7 @@ app.post('/upload', async (c) => {
 
 app.get('/uploads/:key', async (c) => {
   const key = c.req.param('key')
+  // 优先 R2；没有 BUCKET 绑定时从 D1 Base64 读取；最后回退到静态资源。
   if (c.env.BUCKET) {
     const object = await c.env.BUCKET.get(key)
     if (object) {

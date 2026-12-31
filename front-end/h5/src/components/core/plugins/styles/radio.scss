@@ -95,6 +95,7 @@ $checkbox-check-height: math.div($checkbox-size, 4) * 5;
 	}
 }
 
+// feat #108: 横向排列时让选项自动换行，标题和隐藏 input 独占一行。
 .lbp-rc-group-horizontal {
 	display: flex;
 	flex-wrap: wrap;
