@@ -23,6 +23,7 @@ export default {
       'saveWork',
       'setEditingPage'
     ]),
+    // feat #84: 页面菜单增加上移/下移，将菜单 key 转成 pageManager 的 move 操作。
     onSelectMenuItem (menuKey, pageIndex) {
       if (menuKey === 'moveUp') {
         this.pageManager({ type: 'move', value: { from: pageIndex, to: pageIndex - 1 } })

@@ -25,6 +25,7 @@ const fixedTools = [
     icon: 'copy',
     action: function () { this.pageManager({ type: 'copy' }) },
     hotkey: 'ctrl&c,⌘&c',
+    // fix #283: 文本选中时跳过页面级复制，避免 Ctrl/Cmd+C 误复制整页。
     skipWhenTextSelected: true
   },
   {

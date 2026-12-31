@@ -41,6 +41,7 @@ export default {
       label: '选项列表',
       defaultValue: () => getDefaultItems()
     }),
+    // feat #108: 支持横向/纵向排列，旧数据默认保持纵向。
     direction: PropTypes.select({
       label: '排列方向',
       defaultValue: 'vertical',
@@ -120,6 +121,7 @@ export default {
     }
   },
   render () {
+    // feat #108: 通过 direction 类名切换横向布局，不影响旧的纵向样式。
     return (
       <div class={['lbp-rc-group', `lbp-rc-group-${this.direction}`]}>
         <h3>{this.aliasName}</h3>

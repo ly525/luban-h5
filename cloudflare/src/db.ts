@@ -2,6 +2,7 @@ import type { D1Database, R2Bucket, Fetcher } from '@cloudflare/workers-types'
 
 export interface Env {
   DB: D1Database
+  // R2 为可选绑定：未开通 R2 时上传接口会使用 D1 Base64 兜底。
   BUCKET?: R2Bucket
   ASSETS: Fetcher
   PUBLIC_APP_NAME?: string

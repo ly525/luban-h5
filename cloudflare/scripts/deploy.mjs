@@ -12,6 +12,7 @@ const databaseName = process.env.D1_DATABASE_NAME || 'luban-h5'
 const bucketName = process.env.R2_BUCKET_NAME || 'luban-h5-uploads'
 const seed = process.env.SEED === '1'
 const uploadsDir = process.env.UPLOADS_DIR
+// SKIP_R2=1 用于未开通 R2 的账号：跳过 R2 创建和存量上传，改走 D1 兜底。
 const skipR2 = process.env.SKIP_R2 === '1'
 
 if (!token || !accountId) {

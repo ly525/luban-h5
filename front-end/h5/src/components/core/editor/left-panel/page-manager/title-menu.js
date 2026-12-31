@@ -1,4 +1,5 @@
 export default {
+  // feat #84: 接收页面索引和总数，用于禁用首/尾页的非法移动。
   props: {
     pageIndex: {
       type: Number,
@@ -13,6 +14,7 @@ export default {
     const addPageText = this.$t('editor.pageManager.action.add')
     const copyPageText = this.$t('editor.pageManager.action.copy')
     const deletePageText = this.$t('editor.pageManager.action.delete')
+    // feat #84: 新增上移/下移菜单项，首尾页通过 disabled 防止越界。
     const moveUpText = this.$t('editor.pageManager.action.moveUp')
     const moveDownText = this.$t('editor.pageManager.action.moveDown')
     return (

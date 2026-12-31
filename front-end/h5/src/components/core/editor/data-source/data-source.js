@@ -126,6 +126,8 @@ export default {
           return <StaticDataForm ref="form" dataSource={this.activeDataSource} type={this.activeDataSource.type} />
       }
     },
+    // fix #331: 新增/编辑需要等待接口完成；请求期间显示 loading，
+    // 成功后关闭弹窗并清空表单，避免重复提交和弹窗状态残留。
     async manageDataSource (actionType, ds) {
       const isFormAction = actionType === 'add' || actionType === 'edit'
       if (isFormAction) this.dialog.confirmLoading = true
@@ -143,6 +145,7 @@ export default {
         if (isFormAction) this.dialog.confirmLoading = false
       }
     },
+    // fix #331: 编辑时先回填当前数据源再打开弹窗，避免弹窗内显示空表单。
     editDataSource (ds) {
       this.activeDataSource = { ...ds }
       this.dialog.visible = true

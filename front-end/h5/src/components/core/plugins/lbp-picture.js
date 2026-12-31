@@ -29,6 +29,8 @@ export default {
   data: () => ({
     placeholderImg
   }),
+  // fix #162 #164: 图片地址变化后读取原始宽高并通知画布重新计算高度，
+  // 避免换图后沿用旧尺寸导致图片比例失真。
   watch: {
     imgSrc (src) {
       if (!src) return
