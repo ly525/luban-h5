@@ -1,8 +1,8 @@
 <template>
   <a-dropdown>
-    <span class="action lang-select-activator">
+    <span class="action lang-select-activator" :title="langLabel">
       <!-- <a-icon type="global" style="font-size: 16px"/> -->
-      {{langFlag}}
+      {{langFlag}} {{langLabel}}
     </span>
     <a-menu slot="overlay" style="width: 150px;" @click="SwitchLang">
       <a-menu-item key="zh-CN">
@@ -34,6 +34,16 @@ export default {
           return '🇺🇸'
         default:
           return '🇨🇳'
+      }
+    },
+    langLabel () {
+      switch (this.currentLang) {
+        case 'zh-CN':
+          return '简体中文'
+        case 'en-US':
+          return 'English'
+        default:
+          return '简体中文'
       }
     }
   },

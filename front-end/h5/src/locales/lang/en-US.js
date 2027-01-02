@@ -3,9 +3,10 @@ export default {
     title: 'Luban H5'
   },
   header: {
-    chineseDocument: '中文文档',
+    chineseDocument: 'Chinese Docs',
     englishDocument: 'Document(En)',
     chat: 'Discussion Group', //
+    accountSettings: 'Account Settings',
     logout: 'Logout'
   },
   sidebar: {

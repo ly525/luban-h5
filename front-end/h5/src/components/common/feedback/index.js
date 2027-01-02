@@ -1,4 +1,5 @@
 import './index.scss'
+import { translateLabel } from '@/locales/labels'
 export default {
   render () {
     return (
@@ -8,7 +9,7 @@ export default {
             <div class="logo"></div>
           </div>
           <div class="tips-wrap fade-in">
-            <div class="tips"><span>社区/论坛/说点啥</span>
+            <div class="tips"><span>{translateLabel('社区/论坛/说点啥', this.$i18n.locale)}</span>
             </div>
           </div>
         </div>

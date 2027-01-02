@@ -12,6 +12,12 @@
 
 <img src="https://s2.ax1x.com/2019/10/11/u7WzUx.gif" style="margin: 10px;" width="60%" />
 
+## UI Language
+
+Use the language selector in the top-right corner of the worklist or editor (`🇨🇳 简体中文 / 🇺🇸 English`). The choice applies to both the worklist and editor and is saved in localStorage, so it survives route changes and page reloads.
+
+You can also specify the language in the URL, for example: `http://localhost:1337/?lang=en-US`.
+
 ## Cloudflare one-click deploy (experimental)
 
 The Cloudflare version uses Hono + D1 + R2 (optional) and no longer depends on Strapi. See [`cloudflare/README.md`](./cloudflare/README.md) for details.

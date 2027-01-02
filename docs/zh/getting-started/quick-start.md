@@ -71,6 +71,12 @@ yarn config set registry https://registry.npmmirror.com
 
 
 
+## 切换界面语言
+
+- 工作台和编辑器右上角都可以切换语言：`🇨🇳 简体中文` / `🇺🇸 English`
+- 切换后会同时作用于作品列表和编辑器，并保存到浏览器 localStorage
+- 也可以在访问地址后加 `?lang=en-US` 强制使用英文界面
+
 ## 本地快速上手
 ::: tip
 以下三种方式，任选其中一种即可

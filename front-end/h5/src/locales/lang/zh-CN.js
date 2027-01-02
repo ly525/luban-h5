@@ -16,6 +16,7 @@ export default {
     chineseDocument: '中文文档',
     englishDocument: '英文文档',
     chat: '交流群', //  Discussion Group
+    accountSettings: '账号设置',
     logout: '退出登录'
   },
   sidebar: {

@@ -125,11 +125,11 @@ export default {
               <a-menu-divider />
               <a-menu-item key="2">
                 <a-icon type="setting" />
-                账号设置
+                {this.$t('header.accountSettings')}
               </a-menu-item>
               <a-menu-item key="3">
                 <a-icon type="logout" />
-                退出登录
+                {this.$t('header.logout')}
               </a-menu-item>
             </a-menu>
             <a class="user-avatar-activator" href="#">

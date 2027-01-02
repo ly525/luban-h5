@@ -1,9 +1,9 @@
-import { loadLanguageAsync } from '@/locales'
+import { getInitialLanguage, loadLanguageAsync } from '@/locales'
 
 const i18n = {
   namespaced: true,
   state: {
-    lang: 'zh-CN'
+    lang: getInitialLanguage()
   },
   mutations: {
     SET_LANG: (state, lang) => {
@@ -13,11 +13,8 @@ const i18n = {
   actions: {
     // 设置界面语言
     SetLang ({ commit }, lang) {
-      return new Promise(resolve => {
-        commit('SET_LANG', lang)
-        loadLanguageAsync(lang)
-        resolve()
-      })
+      commit('SET_LANG', lang)
+      return loadLanguageAsync(lang)
     }
   }
 }

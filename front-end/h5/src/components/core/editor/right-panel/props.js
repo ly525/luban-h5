@@ -3,6 +3,7 @@ import { mapState, mapActions } from 'vuex'
 import BoxModelEditor from './box-model'
 import langMixin from 'core/mixins/i18n'
 import { getVM, getComponentsForPropsEditor } from '@/utils/element'
+import { translateLabel, translateOptions } from '@/locales/labels'
 import 'core/styles/props-config-panel.scss'
 
 export default {
@@ -84,11 +85,20 @@ export default {
     renderPropFormItem (h, { propKey, propConfig }) {
       const editingElement = this.editingElement
       const item = propConfig.editor
+      const itemProps = { ...(item.props || {}) }
+      if (this.currentLang === 'en-US') {
+        if (Array.isArray(itemProps.options)) {
+          itemProps.options = translateOptions(itemProps.options, this.currentLang)
+        }
+        if (typeof itemProps.placeholder === 'string') {
+          itemProps.placeholder = translateLabel(itemProps.placeholder, this.currentLang)
+        }
+      }
       // https://vuejs.org/v2/guide/render-function.html
       const data = {
         // style: { width: '100%' },
         props: {
-          ...item.props || {},
+          ...itemProps,
           // https://vuejs.org/v2/guide/render-function.html#v-model
 
           // #!zh:不设置默认值的原因（下一行的代码，注释的代码）：
@@ -113,14 +123,14 @@ export default {
       const formItemData = {
         props: {
           ...formItemLayout,
-          label: item[`${this.currentLang}-label`] || item.label,
+          label: translateLabel(item[`${this.currentLang}-label`] || item.label, this.currentLang),
           ...item.layout
         }
       }
       return (
         <a-form-item {...formItemData}>
           {/* extra: 操作补充说明 */}
-          { item.extra && <div slot="extra">{typeof item.extra === 'function' ? item.extra(h) : item.extra}</div>}
+          { item.extra && <div slot="extra">{typeof item.extra === 'function' ? item.extra(h) : translateLabel(item.extra, this.currentLang)}</div> }
           { h(item.type, data) }
         </a-form-item>
       )
@@ -143,11 +153,12 @@ export default {
       return <a-form layout="inline">
         {
           this.editorPositionConfig.map(item => {
-            const { type, label, key } = item
+            const { type, key } = item
+            const label = translateLabel(item.label, this.currentLang)
             const data = {
               props: {
                 value: commonStyle[key],
-                placeholder: `请输入${key}`,
+                placeholder: this.currentLang === 'en-US' ? `Please enter ${key}` : `请输入${key}`,
                 formatter: value => `${label} ${value}`,
                 size: 'small'
               },
@@ -226,7 +237,7 @@ export default {
   },
   render (h) {
     const ele = this.editingElement
-    if (!ele) return '请选择一个元素'
+    if (!ele) return translateLabel('请选择一个元素', this.currentLang)
     this.mixinEnhancedPropsEditor(ele)
     return this.renderPropsEditorPanel(h, ele)
   },

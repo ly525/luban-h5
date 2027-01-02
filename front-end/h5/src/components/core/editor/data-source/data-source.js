@@ -4,6 +4,7 @@ import StaticDataForm from './forms/static-data.vue'
 import DS_ENUM from 'core/enum/data-source'
 import { LuBanDC } from 'core/store/modules/data-source'
 import template from 'babel-template'
+import { translateLabel } from '@/locales/labels'
 
 export default {
   props: {
@@ -99,14 +100,15 @@ export default {
       )
     },
     viewDataCenter (page, index) {
+      const lang = this.$i18n.locale
       return (
-        <a-popover title="数据中心预览" trigger="click">
+        <a-popover title={translateLabel('数据中心预览', lang)} trigger="click">
           <a-button type="link" icon="eye" />
           <template slot="content">
             <a-alert
               class="mb-3"
-              message="使用方法："
-              description="使用 {{DC.[keyPath]}} 消费数据。比如输入框内容为 下载了{{DC.count}}次 => 下载了count次"
+              message={translateLabel('使用方法：', lang)}
+              description={translateLabel('使用 {{DC.[keyPath]}} 消费数据。比如输入框内容为 下载了{{DC.count}}次 => 下载了count次', lang)}
               type="info"
             />
             <codemirror value={JSON.stringify(LuBanDC, null, 2)} />
@@ -213,7 +215,7 @@ export default {
           expandIconPosition="right"
           bordered={false}
         >
-          <a-collapse-panel header="数据源" key="2">
+          <a-collapse-panel header={translateLabel('数据源', this.$i18n.locale)} key="2">
             {this.renderAddAction()}
             {this.renderDataSourceList()}
             {this.viewDataCenter()}
@@ -221,7 +223,7 @@ export default {
         </a-collapse>
         <a-modal
           width={600}
-          title={`新增数据源 - ${this.activeDataSource.type}`}
+          title={`${translateLabel('新增数据源', this.$i18n.locale)} - ${this.activeDataSource.type}`}
           visible={this.dialog.visible}
           onOk={() => {
             this.$refs.form.checkForm().then(dataSourceForm => {

@@ -3,6 +3,7 @@ import RenderPageManager from './page-manager/index'
 import RenderPageTree from './page-tree/index.js'
 import RenderPagePreferences from './preferences/index'
 import RenderDataSourcePanel from 'core/editor/data-source/index.js'
+import { translateLabel } from '@/locales/labels'
 
 export default {
   name: 'EditorLeftPanel',
@@ -26,7 +27,7 @@ export default {
           <a-tab-pane key='page-tree' tab={this.$t('editor.sidebar.tree')}>
             <RenderPageTree />
           </a-tab-pane>
-          <a-tab-pane key='data-source' tab="数据源">
+          <a-tab-pane key='data-source' tab={translateLabel('数据源', this.$i18n.locale)}>
             <RenderDataSourcePanel />
           </a-tab-pane>
         </a-tabs>
