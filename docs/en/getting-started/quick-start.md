@@ -11,6 +11,12 @@ cd back-end/h5-api && yarn && yarn dev
 cd front-end/h5 && yarn && yarn build:engine && yarn dev
 ```
 
+# Switch UI Language
+
+- Use the language selector in the top-right corner of the worklist or editor (`🇨🇳 简体中文 / 🇺🇸 English`)
+- The selected language is shared by the worklist and editor and persisted in localStorage
+- You can also append `?lang=en-US` to the URL to force the English UI
+
 # Overview
 
 ## Basic Concepts

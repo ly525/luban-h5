@@ -12,8 +12,11 @@ import PropsEditPanel from './props.js'
 import { mapState, mapActions } from 'vuex'
 import RenderWorkMode from './work-mode.vue'
 import ShareInfo from 'core/editor/modals/share-info.js'
+import langMixin from 'core/mixins/i18n'
+import { translateLabel } from '@/locales/labels'
 
 export default {
+  mixins: [langMixin],
   computed: {
     ...mapState('editor', [
       'editingPage'
@@ -29,7 +32,7 @@ export default {
     return (
       <div>
         <a-collapse expand-icon-position="right" class="mb-3">
-          <a-collapse-panel key="workInfo" header="作品信息">
+          <a-collapse-panel key="workInfo" header={translateLabel('作品信息', this.currentLang)}>
             <ShareInfo />
           </a-collapse-panel>
           {/* #!zh: 页面模式 */}

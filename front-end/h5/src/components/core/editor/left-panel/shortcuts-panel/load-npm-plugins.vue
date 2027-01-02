@@ -11,9 +11,9 @@
 
 <template>
   <div style="text-align: center">
-    <a-button type="primary" @click="showModal">配置 NPM 组件列表</a-button>
+    <a-button type="primary" @click="showModal">{{ configButtonText }}</a-button>
     <a-modal
-      title="NPM 组件列表配置信息"
+      :title="configTitle"
       :visible="visible"
       @ok="handleOk"
       :confirmLoading="confirmLoading"
@@ -27,7 +27,18 @@
 </template>
 <script>
 import Vue from 'vue'
+import langMixin from 'core/mixins/i18n'
+import { translateLabel } from '@/locales/labels'
 export default {
+  mixins: [langMixin],
+  computed: {
+    configButtonText () {
+      return translateLabel('配置 NPM 组件列表', this.currentLang)
+    },
+    configTitle () {
+      return translateLabel('NPM 组件列表配置信息', this.currentLang)
+    }
+  },
   data () {
     return {
       visible: false,

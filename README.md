@@ -40,6 +40,12 @@ Mobile Page Builder&Generator with Drag&Drop
 
 <img src="https://s2.ax1x.com/2019/10/11/u7WzUx.gif" style="margin: 10px;" width="60%" />
 
+### 界面语言
+
+工作台和编辑器右上角都有语言切换入口（`🇨🇳 简体中文 / 🇺🇸 English`），选择后会同时作用于作品列表和编辑器，并保存到 localStorage，刷新页面或切换路由后不会丢失。
+
+也可以直接在 URL 中指定语言，例如：`http://localhost:1337/?lang=en-US`。
+
 ### 🔗Links/相关链接
 
  | 源码   | 文档   | 教程     | 社区 |

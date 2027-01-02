@@ -1,5 +1,7 @@
 import strapi from '@/utils/strapi'
 import { AxiosWrapper } from '../../../../utils/http.js'
+import i18n from '@/locales'
+import { translateLabel } from '@/locales/labels'
 
 export const actions = {
   fetchScripts ({ commit, dispatch, state }, payload = { _limit: 100 }) {
@@ -8,7 +10,7 @@ export const actions = {
       commit,
       name: 'editor/setScripts',
       loading_name: 'fetchScripts_loading',
-      successMsg: '获取装备(脚本)列表成功',
+      successMsg: translateLabel('获取装备(脚本)列表成功', i18n.locale),
       customRequest: strapi.getEntries.bind(strapi)
     }).get('scripts', payload)
   }
